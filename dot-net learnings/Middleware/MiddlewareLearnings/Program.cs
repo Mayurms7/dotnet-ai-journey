@@ -18,7 +18,7 @@ public class Program
             await context.Response.WriteAsync("Bye From First Middleware");
         });
         //custom Middleware 1
-        app.UseMiddleware<MyCustomMiddleware>();
+        app.UseMyCustomMiddleware();
         //custom Middleware 2
         app.UseMiddleware<MyCustomMiddleware2>();
         //Second Middleware

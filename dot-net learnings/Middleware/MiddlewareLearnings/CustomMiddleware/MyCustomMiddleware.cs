@@ -9,3 +9,10 @@ public class MyCustomMiddleware : IMiddleware
         await context.Response.WriteAsync("Bye from the custom-middleware! End ");
     }
 }
+public static class CustomMiddlewareExtensions
+{
+    public static IApplicationBuilder UseMyCustomMiddleware(this IApplicationBuilder builder)
+    {
+        return builder.UseMiddleware<MyCustomMiddleware>();
+    }
+}
