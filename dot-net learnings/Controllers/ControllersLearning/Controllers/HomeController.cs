@@ -2,23 +2,32 @@
 
 namespace ControllersLearning.Controllers;
 
-public class HomeController 
+public class HomeController : Controller
 {
    [Route("/")]
-   public string Index()
+   public ContentResult Index()
    {
-        return "Hello from HomePage!";
+        return new ContentResult
+        {
+            Content = "Hello from HomePage!",
+            ContentType = "text/plain"
+        };
    }
 
     [Route("/about-us")]
-    public string About()
+    public ContentResult About()
     {
-        return "Hello from AboutPage!";
+        return new ContentResult
+        {
+            Content = "{\"Msg\":\"Hello from AboutPage!\"," +
+            "Page\":\"About\"}",
+            ContentType = "text/json"
+        };
     }
 
     [Route("/contact-us")]
-    public string Contact()
+    public ContentResult Contact()
     {
-        return "Hello from ContactPage!";
+        return Content("Hello from ContactPage!", "text/plain");
     }
 }
